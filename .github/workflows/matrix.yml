@@ -1,0 +1,16 @@
+name: OS Node Versions
+
+on: [push]
+
+jobs:
+    test:
+        runs-on: ubuntu-latest
+        strategy:
+            matrix:
+                node-versions: ['18', '20']
+                os-versions: ['ubuntu-latest', 'windows-latest']
+        
+        steps:
+            - run: |
+                 echo "Node Version: ${{matrix.node-versions}}"
+                 echo "Operating System: ${{matrix.os-versions}}"
